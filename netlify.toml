@@ -1,9 +1,10 @@
 
 [build]
   publish = "dist/astonicmarts/browser"
-  command = "npm run build"
+  command = "echo Deploying prebuilt Angular files"
 
 [build.environment]
+  NODE_VERSION = "22.22.0"
   NETLIFY_SKIP_ANGULAR_PLUGIN = "true"
 
 [[headers]]

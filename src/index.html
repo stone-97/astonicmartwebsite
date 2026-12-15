@@ -161,6 +161,25 @@
   }
 </style>
 
+<style>
+  /* Hide global WhatsApp and Tawk on ad pages */
+
+  body.ad-page a[href^="https://wa.me/"] {
+    display: none !important;
+  }
+
+  body.ad-page #tawkchat-container {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  body.ad-page iframe[title*="chat widget"],
+  body.ad-page iframe[title*="Tawk"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+</style>
+
 </head>
 
 <body>
@@ -328,82 +347,6 @@
   <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:40px;height:40px;">
 
 </a>
-
-<!-- =========================================================
-     TAWK.TO CHAT WIDGET
-     ========================================================= -->
-
-<script type="text/javascript">
-
-  var Tawk_API = Tawk_API || {};
-  var Tawk_LoadStart = new Date();
-
-
-  /*
-   * Tawk has finished loading.
-   */
-  Tawk_API.onLoad = function () {
-
-    /*
-     * Make sure the chat starts minimized.
-     */
-    Tawk_API.minimize();
-
-
-    /*
-     * Give the mobile page time to finish
-     * calculating its layout.
-     */
-    setTimeout(function () {
-
-      Tawk_API.minimize();
-
-      window.dispatchEvent(new Event('resize'));
-
-    }, 500);
-
-
-    /*
-     * Second correction after the page has
-     * completely settled.
-     */
-    setTimeout(function () {
-
-      Tawk_API.minimize();
-
-      window.dispatchEvent(new Event('resize'));
-
-    }, 1500);
-
-  };
-
-
-  /*
-   * Load Tawk
-   */
-  (function () {
-
-    var s1 = document.createElement("script");
-    var s0 = document.getElementsByTagName("script")[0];
-
-    s1.async = true;
-
-    s1.src =
-      'https://embed.tawk.to/69933167784c381c37db213a/1jhjfi06g';
-
-    s1.charset = 'UTF-8';
-
-    s1.setAttribute('crossorigin', '*');
-
-    s0.parentNode.insertBefore(s1, s0);
-
-  })();
-
-</script>
-
-<!-- =========================================================
-     END TAWK.TO CHAT WIDGET
-     ========================================================= -->
 
 
 

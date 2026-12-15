@@ -119,20 +119,31 @@ export class SearchService {
 // lubricants application and protective sprayer end
 
 ];
-constructor() {
-  this.checkForDuplicateIds();
-}
 
-private checkForDuplicateIds() {
-  const ids = this.products.map(p => p.id);
-  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+  
+  constructor() { }
 
-  if (duplicates.length > 0) {
-    throw new Error('❌ Duplicate Product IDs Found: ' + duplicates.join(', '));
-  } else {
-    console.log('✅ All product IDs are unique');
+  private checkForDuplicateIds() {
+    const seen = new Set<number>();
+    const duplicates = new Set<number>();
+
+    for (const product of this.products) {
+      if (seen.has(product.id)) {
+        duplicates.add(product.id);
+      } else {
+        seen.add(product.id);
+      }
+    }
+
+    if (duplicates.size > 0) {
+      throw new Error(
+        '❌ Duplicate Product IDs Found: ' +
+        Array.from(duplicates).join(', ')
+      );
+    } else {
+      console.log('✅ All product IDs are unique');
+    }
   }
-}
 
 
 getSimilarProducts(category: string, excludeId: number): Product[] {

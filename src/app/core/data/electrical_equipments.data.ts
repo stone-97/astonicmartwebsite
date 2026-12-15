@@ -13,7 +13,7 @@ export const ELECTRICAL_EQUIPMENTS_PRODUCTS: Product[] = [
         category: 'batteries',
         group: 'Electrical Equipments',
         brand: 'Ingco',
-        price: 50000,
+        price: 430000,
 
 
         images: [

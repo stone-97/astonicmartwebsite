@@ -1,0 +1,881 @@
+<div class="ad-sales-page">
+
+  <!-- =========================================
+       STOCK / ATTENTION NOTICE
+  ========================================== -->
+  <div class="high-demand-notice">
+    ⚡ HIGH DEMAND PRODUCT
+    <br>
+    LIMITED QUANTITY AVAILABLE AT THIS OFFER
+  </div>
+
+
+  <!-- =========================================
+       FREE DELIVERY OFFER
+  ========================================== -->
+  <div
+    class="offer-banner free-delivery-banner"
+    (click)="scrollToOrderForm()"
+  >
+    <span>ORDER TODAY & ENJOY FREE DELIVERY</span>
+    <span class="offer-cart">🛒</span>
+  </div>
+
+
+  <!-- =========================================
+       PROMOTION NOTICE
+  ========================================== -->
+  <div class="offer-banner promo-today-banner">
+    <span>YOUR PROMOTIONAL PRICE WON'T LAST</span>
+    <span class="offer-cart">🔥</span>
+  </div>
+
+
+  <!-- =========================================
+       HERO SECTION
+  ========================================== -->
+  <section class="hero-section">
+<div class="hero-badge">
+  {{ product.introLabel }}
+</div>
+
+    <h1>
+      {{ product.headline }}
+    </h1>
+
+    <p class="hero-subheadline">
+      {{ product.subheadline }}
+    </p>
+
+<div class="hero-laser-images">
+
+  <div
+    class="hero-laser-item"
+    *ngFor="let heroImage of product.heroImages"
+  >
+    <img
+      [src]="heroImage.image"
+      [alt]="heroImage.label"
+    >
+
+    <span>
+      {{ heroImage.label }}
+    </span>
+  </div>
+
+</div>
+
+    <div class="hero-mini-points">
+
+  <div *ngFor="let point of product.introPoints">
+    <span>✓</span>
+    {{ point }}
+  </div>
+
+</div>
+
+    <button
+      type="button"
+      class="buy-button hero-buy-button"
+      (click)="scrollToOrderForm()"
+    >
+      🛒 GET YOURS NOW
+    </button>
+
+  </section>
+
+
+  <!-- =========================================
+       PRODUCT INTRODUCTION
+  ========================================== -->
+  <section class="product-intro-section">
+
+  <div class="product-intro-content">
+
+  <div class="product-intro-text">
+
+    <span class="product-intro-label">
+      {{ product.introLabel }}
+    </span>
+
+    <h2>
+      {{ product.introTitle }}
+    </h2>
+
+    <p *ngFor="let paragraph of product.introParagraphs">
+      {{ paragraph }}
+    </p>
+
+    <div class="product-intro-points">
+
+      <div *ngFor="let point of product.introPoints">
+        <span>✓</span>
+        {{ point }}
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="product-intro-image">
+
+    <img
+      [src]="product.introImage"
+      [alt]="product.name"
+    >
+
+  </div>
+
+</div>
+
+  </section>
+
+
+
+
+  <!-- =========================================
+       APPLICATIONS
+  ========================================== -->
+  <section class="content-section applications-section">
+
+    <div class="section-label">
+      MADE FOR REAL JOBS
+    </div>
+
+ <h2>
+  Built For Different Jobs And Applications
+</h2>
+
+<p class="section-lead">
+  From everyday tasks to demanding projects, {{ product.name }}
+  is designed to help you get the job done more efficiently.
+</p>
+
+
+    <div class="application-grid">
+
+  <div
+    class="application-item"
+    *ngFor="let application of product.applications"
+  >
+    <span>✓</span>
+    {{ application.title }}
+  </div>
+
+</div>
+
+  </section>
+
+
+  <!-- =========================================
+       FEATURES
+  ========================================== -->
+  <section class="content-section features-section">
+
+    <div class="section-label">
+      WHAT YOU GET
+    </div>
+
+  <h2>
+  Key Features Of The {{ product.name }}
+</h2>
+   <div class="feature-list">
+
+  <div
+    class="feature-item"
+    *ngFor="let feature of product.features"
+  >
+
+    <span class="check">✓</span>
+
+   <strong>{{ feature.title }}</strong>
+
+<p>
+  {{ feature.description }}
+</p>
+
+  </div>
+
+</div>
+
+  </section>
+
+
+  <!-- =========================================
+       PRODUCT GALLERY
+  ========================================== -->
+  <section
+    class="product-gallery-section"
+    *ngIf="product.images.length > 0"
+  >
+
+    <div class="section-label">
+      PRODUCT DETAILS
+    </div>
+
+    <h2>
+      Take A Closer Look
+    </h2>
+
+  <p>
+  Explore the {{ product.name }} from different angles and see the details up close.
+</p>
+  <div class="product-gallery">
+
+ <div
+  class="gallery-image"
+  *ngFor="let galleryImage of product.images"
+>
+  <img
+    [src]="galleryImage"
+    [alt]="product.name"
+  >
+</div>
+
+</div>
+
+  </section>
+
+
+
+ <!-- =========================================
+     HOW IT HELPS
+========================================== -->
+<section class="content-section work-process-section">
+
+  <div class="section-label">
+    LESS GUESSWORK
+  </div>
+
+  <h2>
+    Get More From Your {{ product.name }}
+  </h2>
+
+  <div class="work-process-grid">
+
+    <div
+      class="process-step"
+      *ngFor="let step of product.workSteps; let i = index"
+    >
+
+      <div class="process-number">
+        {{ (i + 1).toString().padStart(2, '0') }}
+      </div>
+
+      <h3>
+        {{ step.title }}
+      </h3>
+
+      <p>
+        {{ step.description }}
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- =========================================
+       WHAT'S INCLUDED
+  ========================================== -->
+<section
+  class="content-section box-contents-section"
+  *ngIf="product.boxContents.length > 0"
+>
+
+  <div class="section-label">
+    IN THE PACKAGE
+  </div>
+
+  <h2>
+    Everything You Need To Get Started
+  </h2>
+
+  <p class="section-lead">
+    Your selected package comes with the essential accessories
+    needed to get started with your {{ product.name }}.
+  </p>
+
+  <div class="box-contents-grid">
+
+    <div
+      class="box-content-item"
+      *ngFor="let item of product.boxContents"
+    >
+
+      <span class="box-content-icon">
+        ✓
+      </span>
+
+      <span class="box-content-text">
+        {{ item }}
+      </span>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+
+  <!-- =========================================
+       PRODUCT DEMONSTRATION
+  ========================================== -->
+  <section class="content-section demonstration-section">
+
+    <div class="section-label">
+      SEE THE TOOL IN ACTION
+    </div>
+
+  <h2>
+  See the {{ product.name }} in Action
+</h2>
+
+<p class="section-lead">
+  Get a closer look at the {{ product.name }} and see how it performs.
+</p>
+
+  <div class="video-box" *ngIf="product.video">
+
+<iframe
+  [src]="getVideoUrl()"
+title="{{ product.name }} Demonstration"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+</div>
+    <div
+      class="video-placeholder"
+      *ngIf="!product.video"
+    >
+      <span>▶</span>
+      <strong>Product demonstration coming soon</strong>
+      <small>
+        Video will be added here.
+      </small>
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       USAGE / JOB-SITE VISUALS
+  ========================================== -->
+<section
+  class="content-section usage-section"
+>
+
+  <div class="section-label">
+    BUILT AROUND YOUR WORK
+  </div>
+<h2>
+  Where You Can Use The {{ product.name }}
+</h2>
+  <div class="usage-image-grid">
+
+    <div
+  class="usage-image"
+  *ngFor="let usageImage of product.usageImages"
+>
+  <img
+    [src]="usageImage"
+    [alt]="product.name"
+  >
+</div>
+
+  </div>
+
+</section>
+
+
+<!-- RELATED PRODUCTS -->
+<section
+  class="related-products-section"
+  *ngIf="product.relatedProducts?.length"
+>
+  <div class="section-heading">
+    <span>YOU MAY ALSO LIKE</span>
+
+    <h2>Complete Your Setup</h2>
+
+    <p>
+      You may also be interested in these products from Astonic Mart.
+    </p>
+  </div>
+
+  <div class="related-products-grid">
+
+    <div
+      class="related-product-card"
+      *ngFor="let related of product.relatedProducts"
+    >
+
+   <!-- RELATED PRODUCT MEDIA -->
+<div class="related-product-media">
+
+  <!-- Main Image -->
+ <div class="related-product-main-image">
+  <img
+    [src]="getRelatedMainImage(related)"
+    [alt]="related.name"
+  />
+</div>
+
+  <!-- 2–3 Additional Images -->
+  <div
+    class="related-product-gallery"
+    *ngIf="related.images?.length"
+  >
+  <div
+  class="related-product-thumbnail"
+  *ngFor="let image of related.images | slice:0:3"
+  (click)="selectRelatedImage(related, image)"
+>
+  <img
+    [src]="image"
+    [alt]="related.name"
+  />
+</div>
+  </div>
+
+  <!-- Video -->
+  <div
+    class="related-product-video"
+    *ngIf="related.video"
+  >
+    <iframe
+    [src]="getRelatedVideoUrl(related.video)"
+      title="Product video"
+      frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+</div>
+
+      <!-- Product Details -->
+      <div class="related-product-content">
+
+        <h3>{{ related.name }}</h3>
+
+        <p
+          class="related-product-description"
+          *ngIf="related.description"
+        >
+          {{ related.description }}
+        </p>
+
+        <!-- Highlights -->
+        <ul
+          class="related-product-highlights"
+          *ngIf="related.highlights?.length"
+        >
+          <li *ngFor="let highlight of related.highlights">
+            {{ highlight }}
+          </li>
+        </ul>
+
+        <!-- Price -->
+        <div class="related-product-price">
+
+          <span class="related-old-price">
+            ₦{{ related.oldPrice | number }}
+          </span>
+
+          <strong>
+            ₦{{ related.price | number }}
+          </strong>
+
+        </div>
+
+        <!-- Options -->
+        <div
+          class="related-product-options"
+          *ngIf="related.options?.length"
+        >
+
+          <p>
+            <strong>AVAILABLE OPTIONS</strong>
+          </p>
+
+          <div
+            class="related-option"
+            *ngFor="let option of related.options"
+          >
+            <span>
+              {{ option.option }}
+            </span>
+
+            <strong>
+              ₦{{ option.price | number }}
+            </strong>
+          </div>
+
+        </div>
+
+       <label class="related-add-to-order">
+  <input
+    type="checkbox"
+    [checked]="selectedRelatedProducts.includes(related)"
+    (change)="toggleRelatedProduct(related)"
+  >
+
+  <span>
+    Add this product to my order
+  </span>
+</label>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+  <!-- =========================================
+       PRICE / OFFER
+  ========================================== -->
+  <section class="offer-section">
+
+    <div class="offer-badge">
+      {{ product.promoText }}
+    </div>
+
+    <p class="offer-warning">
+      LIMITED QUANTITY AT THIS PROMOTIONAL PRICE
+    </p>
+
+    <p class="old-price">
+      Regular Price:
+      <span>
+        ₦{{ product.oldPrice | number }}
+      </span>
+    </p>
+
+    <h2>
+      TODAY'S PRICE
+      <strong>
+        ₦{{ product.price | number }}
+      </strong>
+    </h2>
+
+@if (product.oldPrice && product.oldPrice > product.price) {
+  <p class="offer-saving">
+    Save ₦{{ product.oldPrice - product.price | number }}
+    while this offer is available.
+  </p>
+}
+
+<p class="delivery-text">
+  {{ product.deliveryText }}
+</p>
+
+    <button
+      type="button"
+      class="buy-button"
+      (click)="scrollToOrderForm()"
+    >
+    🛒 I WANT THIS {{ product.name }}
+    </button>
+
+  </section>
+
+
+  <!-- =========================================
+       ORDER SECTION
+  ========================================== -->
+  <section
+    class="order-section"
+    id="order-form"
+  >
+
+    <div class="order-header">
+
+      <div class="section-label">
+        SECURE YOUR ORDER
+      </div>
+
+      <h2>
+        Ready To Order?
+      </h2>
+
+      <p class="order-description">
+        Enter your details below and our team will contact you to
+        confirm the product, delivery location and order details.
+      </p>
+
+    </div>
+
+
+    <!-- =========================================
+         ORDER WARNING
+    ========================================== -->
+    <div class="order-warning">
+
+      <h3>
+        BEFORE YOU SUBMIT
+      </h3>
+
+      <div class="order-warning-icon">
+        <span class="pointing-hand">☝️</span>
+        <span class="alert-icon">⚠️</span>
+      </div>
+
+      <strong>
+        Please place an order only when you are ready to receive
+        the package.
+      </strong>
+
+    </div>
+
+
+    <!-- =========================================
+         CUSTOMER ORDER FORM
+    ========================================== -->
+    <form
+      class="customer-order-form"
+      (submit)="submitOrder($event)"
+    >
+
+      <!-- NAME -->
+      <input
+        type="text"
+        name="name"
+        placeholder="Full Name"
+        required
+      >
+
+
+      <!-- PHONE -->
+      <input
+        type="tel"
+        name="phone"
+        placeholder="Phone Number"
+        required
+      >
+
+
+      <!-- WHATSAPP -->
+      <input
+        type="tel"
+        name="whatsapp"
+        placeholder="WhatsApp Number"
+        required
+      >
+
+
+      <!-- PRODUCT OPTIONS -->
+      <div
+        class="product-options"
+        *ngIf="product.options.length > 0"
+      >
+
+        <p>
+          <strong>
+            CHOOSE YOUR KIT
+          </strong>
+        </p>
+
+        <label
+          *ngFor="let option of product.options"
+        >
+
+          <input
+            type="checkbox"
+            [checked]="selectedOptions.includes(option)"
+            (change)="toggleOption(option)"
+          >
+
+          <span>
+            {{ option.option }}
+            —
+            ₦{{ option.price | number }}
+          </span>
+
+        </label>
+
+      </div>
+
+
+      <!-- DELIVERY ADDRESS -->
+      <input
+        type="text"
+        name="address"
+        placeholder="Delivery Address"
+        required
+      >
+
+
+      <!-- CITY -->
+      <input
+        type="text"
+        name="city"
+        placeholder="City"
+        required
+      >
+
+
+      <!-- STATE -->
+      <input
+        type="text"
+        name="state"
+        placeholder="State"
+        required
+      >
+
+
+      <!-- EMAIL -->
+      <div class="email-field">
+
+        <label for="email">
+          Email
+          <span>(Optional)</span>
+        </label>
+
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="Email Address"
+        >
+
+      </div>
+
+
+      <!-- ORDER BUTTON -->
+      <button
+        type="submit"
+        class="order-form-button"
+      >
+        🛒 PLACE MY ORDER
+      </button>
+
+    </form>
+
+
+    <!-- =========================================
+         CUSTOMER SUPPORT
+    ========================================== -->
+    <div class="order-help">
+
+      <h2>
+        Have Questions Before Ordering?
+      </h2>
+
+      <p>
+        {{ product.helpText }}
+      </p>
+
+      <p>
+        CALL OR WHATSAPP OUR CUSTOMER CARE TEAM
+      </p>
+
+      <p>
+        <strong>
+          09074375786
+        </strong>
+      </p>
+
+    </div>
+
+
+    <!-- =========================================
+         DELIVERY INFORMATION
+    ========================================== -->
+    <div class="order-delivery">
+
+      <h3>
+        Delivery Information
+      </h3>
+
+      <p>
+        Same-day delivery is available within Lagos for eligible
+        orders. Deliveries to locations outside Lagos generally take
+        2–3 business days.
+      </p>
+
+      <p>
+        After your order is submitted, our team will contact you
+        to confirm your details before dispatch.
+      </p>
+
+      <p>
+        {{ product.deliveryInfo }}
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       FINAL CALL TO ACTION
+  ========================================== -->
+  <section class="final-section">
+
+    <div class="final-badge">
+      READY WHEN YOU ARE
+    </div>
+
+  <h2>
+  Get The Right Tool For Your Next Job
+</h2>
+
+<p>
+  Get the {{ product.name }} and make your next job easier,
+  faster and more efficient.
+</p>
+
+    <button
+      type="button"
+      class="buy-button"
+      (click)="scrollToOrderForm()"
+    >
+      🛒 YES, I WANT MINE
+    </button>
+
+    <p class="final-offer">
+      Order today while the promotional price is available.
+    </p>
+
+  </section>
+
+
+  <!-- =========================================
+       FACEBOOK DISCLAIMER
+  ========================================== -->
+  <div class="facebook-disclaimer">
+
+    This website is not affiliated with or endorsed by
+    Facebook or Meta. Facebook is a trademark of
+    Meta Platforms, Inc.
+
+  </div>
+
+
+  <!-- =========================================
+       FLOATING WHATSAPP
+  ========================================== -->
+  <button
+    type="button"
+    class="whatsapp-floating"
+    (click)="orderViaWhatsApp()"
+  >
+
+    <span>
+      ◉
+    </span>
+
+    WhatsApp Us
+
+  </button>
+
+
+</div>

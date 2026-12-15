@@ -406,7 +406,7 @@ import { GeneralconcreteequipmentComponent } from './pages/constructionequipment
 import { GasolinejackhammersComponent } from './pages/powertools/bycategories/jackhammers/gasolinejackhammers/gasolinejackhammers.component';
 import { DippingtapeComponent } from './pages/measuringandtesting/generalmeasuringinstruments/dippingtape/dippingtape.component';
 import { ClothingComponent } from './pages/ppe/bycategory/clothing/clothing.component';
-
+import { FacebookAdLandingComponent } from './pages/facebook-ad-landing/facebook-ad-landing.component';
 
 
 
@@ -415,7 +415,7 @@ import { ClothingComponent } from './pages/ppe/bycategory/clothing/clothing.comp
 
 const routes: Routes = [
   { path: "product-landing/:id", component: ProductLandingComponent },
-
+  { path: 'facebook-ad',   component: FacebookAdLandingComponent },
   { path: "", component: HomeComponent },
   { path: "index", component: HomeComponent },
   { path: "dash", component: DashboardComponent },

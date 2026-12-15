@@ -402,6 +402,7 @@ import { GasolinejackhammersComponent } from './pages/powertools/bycategories/ja
 import { DippingtapeComponent } from './pages/measuringandtesting/generalmeasuringinstruments/dippingtape/dippingtape.component';
 import { SafetyjoggersComponent } from './pages/ppe/bybrands/safetyjoggers/safetyjoggers.component';
 import { ProductLandingComponent } from './pages/product-landing/product-landing.component';
+import { FacebookAdLandingComponent } from './pages/facebook-ad-landing/facebook-ad-landing.component';
 
 
 
@@ -823,7 +824,8 @@ import { ProductLandingComponent } from './pages/product-landing/product-landing
     GeneralconcreteequipmentComponent,
     GasolinejackhammersComponent,
    DippingtapeComponent,
-   ProductLandingComponent
+   ProductLandingComponent,
+   FacebookAdLandingComponent
 
 
 
